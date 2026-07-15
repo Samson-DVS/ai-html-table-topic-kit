@@ -6,7 +6,7 @@ Your task is to replace only the content while keeping everything else identical
 
 Generate a completely new set of 15 discussion cards based on the following theme:
 
-Theme: "Harry Potter In Modern World"
+Theme: "[ENTER YOUR DESIRED THEME]"
 For each card, provide:
 
 An appropriate emoji
@@ -15,6 +15,7 @@ A short card title (2–4 words)
 A one-sentence teaser/description for the card
 One engaging discussion question in English
 A natural Mandarin Chinese translation of the question
+
 Requirements
 Questions should be suitable for group discussions.
 Make every question unique and avoid repetition.
