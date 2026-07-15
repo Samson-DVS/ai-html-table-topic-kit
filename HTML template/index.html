@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Table Topics – Seeing Is Believing</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,sans-serif;background:#f0f6fa;}
+header{background:#013754;padding:1rem 2rem;}
+header h1{color:#ffec88;font-size:1.4rem;}
+header p{color:#a8d4ee;font-size:0.72rem;text-transform:uppercase;letter-spacing:.08em;}
+.hero{background:linear-gradient(135deg,#013754,#025a87);text-align:center;padding:2.5rem 1rem;border-bottom:4px solid #ffec88;}
+.hero h2{color:#fff;font-size:2rem;margin-bottom:.5rem;}
+.hero p{color:#a8d4ee;font-size:.95rem;}
+.wrap{max-width:1200px;margin:0 auto;padding:2rem 1.5rem;}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;}
+@media(max-width:960px){.grid{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr);}}
+.card{background:#fff;border:2px solid #c5dce8;border-radius:12px;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s;box-shadow:0 2px 8px rgba(1,55,84,.1);display:flex;flex-direction:column;}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(1,55,84,.2);}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:3px solid #ffec88;}
+.card-fb{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:#e8f4f8;border-bottom:3px solid #ffec88;}
+.card-body{padding:.75rem;flex:1;}
+.badge{display:inline-block;font-size:.6rem;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#e0f0fa;color:#013754;margin-bottom:.3rem;}
+.card h3{font-size:.88rem;color:#011f33;margin-bottom:.2rem;font-weight:700;}
+.card .desc{font-size:.68rem;color:#4a7a99;line-height:1.4;}
+.card .hint{font-size:.65rem;color:#013754;font-weight:700;margin-top:.4rem;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(1,55,84,.75);z-index:999;align-items:center;justify-content:center;padding:1rem;}
+.overlay.show{display:flex;}
+.modal{background:#fff;border-radius:16px;padding:2.5rem 2rem;max-width:680px;width:100%;text-align:center;border-top:6px solid #013754;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.modal .lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#013754;margin-bottom:1rem;}
+.modal h1{font-size:1.6rem;line-height:1.4;color:#011f33;margin-bottom:1.25rem;}
+.modal hr{border:none;border-top:1.5px dashed #c5dce8;margin:0 auto 1.25rem;width:50%;}
+.modal .mlbl{font-size:.68rem;font-weight:700;text-transform:uppercase;color:#4a7a99;margin-bottom:.5rem;}
+.modal .mandarin{font-size:1.3rem;line-height:1.6;color:#025a87;margin-bottom:2rem;}
+.btn{background:#013754;color:#ffec88;border:none;padding:.75rem 2rem;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer;}
+.btn:hover{background:#025a87;}
+footer{text-align:center;padding:1.25rem;background:#013754;color:#a8d4ee;font-size:.78rem;}
+footer span{color:#ffec88;font-weight:700;}
+</style>
+</head>
+<body>
+<header><h1>&#128064; Table Topics</h1><p>Seeing Is Believing</p></header>
+<section class="hero">
+<h2>Pick a Card to Reveal Your Question!</h2>
+<p>Click any card to reveal your table topic. Card disappears once chosen. &#10024;</p>
+</section>
+<div class="wrap"><div class="grid">
+<div class="card" onclick="showModal(0,this)"><div class="card-fb">👓</div><div class="card-body"><span class="badge">Wild Ride</span><h3>Cartoon World</h3><p class="desc">Wake up to a world where everyone else has turned into a cartoon character.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(1,this)"><div class="card-fb">🪞</div><div class="card-body"><span class="badge">Secrets</span><h3>Talking Mirror</h3><p class="desc">Mirrors that could talk would have plenty to say about you.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(2,this)"><div class="card-fb">👽</div><div class="card-body"><span class="badge">First Contact</span><h3>Alien Visit</h3><p class="desc">An alien wants proof of something truly unbelievable about humans.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(3,this)"><div class="card-fb">🦄</div><div class="card-body"><span class="badge">Street Magic</span><h3>Unicorn Sighting</h3><p class="desc">A mythical creature just crossed a busy Singapore road.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(4,this)"><div class="card-fb">📱</div><div class="card-body"><span class="badge">Private Files</span><h3>Gallery Leak</h3><p class="desc">Your phone gallery is exposed to the public for a day.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(5,this)"><div class="card-fb">🕵️</div><div class="card-body"><span class="badge">Hidden Thoughts</span><h3>Mind-Reading Glasses</h3><p class="desc">Magic glasses reveal what people are really thinking.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(6,this)"><div class="card-fb">🎬</div><div class="card-body"><span class="badge">Casting Call</span><h3>Movie of Your Life</h3><p class="desc">Your life just became a blockbuster film.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(7,this)"><div class="card-fb">🐶</div><div class="card-body"><span class="badge">Pet Complaint</span><h3>Talking Pet</h3><p class="desc">Your pet finally has something to say about you.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(8,this)"><div class="card-fb">💰</div><div class="card-body"><span class="badge">Witnessed</span><h3>Suitcase of Cash</h3><p class="desc">You found money, but someone saw you find it.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(9,this)"><div class="card-fb">🦸</div><div class="card-body"><span class="badge">Superpower</span><h3>Invisible Hour</h3><p class="desc">One hour of invisibility, unlimited possibilities.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(10,this)"><div class="card-fb">😎</div><div class="card-body"><span class="badge">Public Moment</span><h3>Did I Just See That?</h3><p class="desc">A public moment so strange you questioned your own eyes.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(11,this)"><div class="card-fb">🤖</div><div class="card-body"><span class="badge">Real or Fake</span><h3>Perfect AI Clone</h3><p class="desc">An AI clone of you is now indistinguishable from the original.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(12,this)"><div class="card-fb">🎩</div><div class="card-body"><span class="badge">Behind the Curtain</span><h3>Magic Trick</h3><p class="desc">One trick, one secret, revealed only to you.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(13,this)"><div class="card-fb">👀</div><div class="card-body"><span class="badge">Eyewitness</span><h3>Unbelievable Story</h3><p class="desc">A moment so wild that no one would believe it.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(14,this)"><div class="card-fb">✨</div><div class="card-body"><span class="badge">Skeptic's Line</span><h3>Believe It When...</h3><p class="desc">Some things you simply have to see to believe.</p><p class="hint">Click to reveal question</p></div></div>
+</div></div>
+<div class="overlay" id="OV">
+<div class="modal">
+<p class="lbl">&#128064; Your Table Topic Question</p>
+<h1 id="MQ"></h1><hr>
+<p class="mlbl">&#26222;&#36890;&#35805; Mandarin</p>
+<p class="mandarin" id="MM"></p>
+<button class="btn" onclick="closeM()">Close &amp; Remove Card</button>
+</div></div>
+<footer><span>Seeing Is Believing</span> &nbsp;&bull;&nbsp; Table Topics &#128064;</footer>
+<script>
+var QA=[
+  ["You wake up one morning and discover everyone has turned into a cartoon character—except you. What happens next?","某天早上醒来，你发现除了你之外，全世界的人都变成了卡通人物。接下来会发生什么？"],
+  ["If mirrors could talk, what is the funniest secret yours would reveal about you?","如果镜子会说话，它会爆料你什么最好笑的秘密？"],
+  ["An alien lands beside you and asks, \"Show me the most unbelievable thing about humans.\" What do you show?","外星人来到地球，要你展示人类最不可思议的一件事，你会展示什么？"],
+  ["You see a unicorn crossing Orchard Road. Do you chase it, take a selfie, or pretend nothing happened?","你看到一只独角兽正在乌节路过马路，你会追它、自拍，还是假装没看见？"],
+  ["If your phone gallery became public for one day, which photo would you pray nobody sees?","如果你的手机相册公开一天，你最希望别人不要看到哪一张照片？"],
+  ["You receive a pair of magic glasses that let you see what people are really thinking. Would you wear them?","你得到一副魔法眼镜，可以看到别人真正的想法。你会戴吗？"],
+  ["If your life suddenly became a movie, which actor should play you—and why?","如果你的生活突然变成电影，你希望谁来演你？为什么？"],
+  ["Your pet suddenly starts talking. What's the first complaint it would have about you?","你的宠物突然会说话了，它第一句会抱怨你什么？"],
+  ["You find a suitcase full of cash. The only problem—you saw someone else see you finding it. What now?","你捡到一箱现金，但有人看到你捡到了。接下来怎么办？"],
+  ["You become invisible for exactly one hour. How do you use your superpower?","你有一小时隐身能力，你会怎么利用它？"],
+  ["What's something you've seen someone do in public that made you think, \"Did I really just see that?\"","你曾经在公共场所看到什么事情，让你怀疑自己的眼睛？"],
+  ["An AI creates a perfect clone of you. How would your family know which one is the real you?","AI 制造了一个和你一模一样的复制人，你的家人会如何分辨谁才是真的你？"],
+  ["If you could witness one magic trick and know the secret behind it, which trick would you choose?","如果你可以亲眼看一个魔术并知道它的秘密，你会选哪一个？"],
+  ["Have you ever seen something that made you say, \"Nobody is going to believe this!\"? Tell us the story.","你有没有遇过一件事，让你觉得“说出去都没人信”？请分享。"],
+  ["Complete this sentence: \"I'll believe it when I see...\"","完成这句话：“我看到______才会相信。”"],
+];
+var AC=null;
+function showModal(i,el){AC=el;document.getElementById('MQ').textContent=QA[i][0];document.getElementById('MM').textContent=QA[i][1];document.getElementById('OV').className='overlay show';}
+function closeM(){document.getElementById('OV').className='overlay';if(AC){AC.remove();AC=null;}}
+document.getElementById('OV').addEventListener('click',function(e){if(e.target===this)closeM();});
+</script>
+</body></html>
