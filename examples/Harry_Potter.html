@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Table Topics – Harry Potter in Modern World</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,sans-serif;background:#f0f6fa;}
+header{background:#013754;padding:1rem 2rem;}
+header h1{color:#ffec88;font-size:1.4rem;}
+header p{color:#a8d4ee;font-size:0.72rem;text-transform:uppercase;letter-spacing:.08em;}
+.hero{background:linear-gradient(135deg,#013754,#025a87);text-align:center;padding:2.5rem 1rem;border-bottom:4px solid #ffec88;}
+.hero h2{color:#fff;font-size:2rem;margin-bottom:.5rem;}
+.hero p{color:#a8d4ee;font-size:.95rem;}
+.wrap{max-width:1200px;margin:0 auto;padding:2rem 1.5rem;}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;}
+@media(max-width:960px){.grid{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr);}}
+.card{background:#fff;border:2px solid #c5dce8;border-radius:12px;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s;box-shadow:0 2px 8px rgba(1,55,84,.1);display:flex;flex-direction:column;}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(1,55,84,.2);}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:3px solid #ffec88;}
+.card-fb{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:#e8f4f8;border-bottom:3px solid #ffec88;}
+.card-body{padding:.75rem;flex:1;}
+.badge{display:inline-block;font-size:.6rem;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#e0f0fa;color:#013754;margin-bottom:.3rem;}
+.card h3{font-size:.88rem;color:#011f33;margin-bottom:.2rem;font-weight:700;}
+.card .desc{font-size:.68rem;color:#4a7a99;line-height:1.4;}
+.card .hint{font-size:.65rem;color:#013754;font-weight:700;margin-top:.4rem;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(1,55,84,.75);z-index:999;align-items:center;justify-content:center;padding:1rem;}
+.overlay.show{display:flex;}
+.modal{background:#fff;border-radius:16px;padding:2.5rem 2rem;max-width:680px;width:100%;text-align:center;border-top:6px solid #013754;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.modal .lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#013754;margin-bottom:1rem;}
+.modal h1{font-size:1.6rem;line-height:1.4;color:#011f33;margin-bottom:1.25rem;}
+.modal hr{border:none;border-top:1.5px dashed #c5dce8;margin:0 auto 1.25rem;width:50%;}
+.modal .mlbl{font-size:.68rem;font-weight:700;text-transform:uppercase;color:#4a7a99;margin-bottom:.5rem;}
+.modal .mandarin{font-size:1.3rem;line-height:1.6;color:#025a87;margin-bottom:2rem;}
+.btn{background:#013754;color:#ffec88;border:none;padding:.75rem 2rem;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer;}
+.btn:hover{background:#025a87;}
+footer{text-align:center;padding:1.25rem;background:#013754;color:#a8d4ee;font-size:.78rem;}
+footer span{color:#ffec88;font-weight:700;}
+</style>
+</head>
+<body>
+<header><h1>⚡ Table Topics</h1><p>Harry Potter in Modern World</p></header>
+<section class="hero">
+<h2>Pick a Card to Reveal Your Question!</h2>
+<p>Click any card to reveal your table topic. Card disappears once chosen. 🪄</p>
+</section>
+<div class="wrap"><div class="grid">
+<div class="card" onclick="showModal(0,this)"><div class="card-fb">📱</div><div class="card-body"><span class="badge">Social Magic</span><h3>Hogwarts on TikTok</h3><p class="desc">Imagine Hogwarts students having access to smartphones and social media.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(1,this)"><div class="card-fb">🚗</div><div class="card-body"><span class="badge">Magical Commute</span><h3>Flying Cars</h3><p class="desc">Navigating modern traffic with a magical vehicle.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(2,this)"><div class="card-fb">☕</div><div class="card-body"><span class="badge">Daily Brew</span><h3>Magical Barista</h3><p class="desc">A potion master gets a job at a modern coffee shop.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(3,this)"><div class="card-fb">💼</div><div class="card-body"><span class="badge">Career Fair</span><h3>Ministry or Tech?</h3><p class="desc">Choosing between the magical world and muggle corporate life.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(4,this)"><div class="card-fb">🧹</div><div class="card-body"><span class="badge">Sports</span><h3>E-Sports Quidditch</h3><p class="desc">Integrating magical sports with modern entertainment.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(5,this)"><div class="card-fb">💳</div><div class="card-body"><span class="badge">Finances</span><h3>Gringotts App</h3><p class="desc">Managing magical money in a digital world.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(6,this)"><div class="card-fb">🦉</div><div class="card-body"><span class="badge">Communication</span><h3>Owl Post vs. Email</h3><p class="desc">The struggle of delivering messages across two worlds.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(7,this)"><div class="card-fb">🤖</div><div class="card-body"><span class="badge">Tech Magic</span><h3>AI Sorting Hat</h3><p class="desc">The Sorting Hat gets an artificial intelligence upgrade.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(8,this)"><div class="card-fb">🛍️</div><div class="card-body"><span class="badge">Online Shopping</span><h3>Amazon Alley</h3><p class="desc">Diagon Alley goes fully e-commerce.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(9,this)"><div class="card-fb">🗺️</div><div class="card-body"><span class="badge">Navigation</span><h3>Marauder's Maps</h3><p class="desc">Google Maps introduces a new "Marauder" feature.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(10,this)"><div class="card-fb">📰</div><div class="card-body"><span class="badge">Fake News</span><h3>The Daily Prophet</h3><p class="desc">Rita Skeeter discovers Twitter (X).</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(11,this)"><div class="card-fb">🎮</div><div class="card-body"><span class="badge">Gaming</span><h3>VR Hogwarts</h3><p class="desc">Magical education meets virtual reality.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(12,this)"><div class="card-fb">🪄</div><div class="card-body"><span class="badge">Smart Home</span><h3>Alexa, Lumos!</h3><p class="desc">Integrating magic with smart home devices.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(13,this)"><div class="card-fb">🍔</div><div class="card-body"><span class="badge">Delivery</span><h3>Floo Food</h3><p class="desc">Magical food delivery directly to your fireplace.</p><p class="hint">Click to reveal question</p></div></div>
+<div class="card" onclick="showModal(14,this)"><div class="card-fb">🕶️</div><div class="card-body"><span class="badge">Secret Identity</span><h3>The Obliviator</h3><p class="desc">Working damage control in the age of viral videos.</p><p class="hint">Click to reveal question</p></div></div>
+</div></div>
+<div class="overlay" id="OV">
+<div class="modal">
+<p class="lbl">⚡ Your Table Topic Question</p>
+<h1 id="MQ"></h1><hr>
+<p class="mlbl">&#26222;&#36890;&#35805; Mandarin</p>
+<p class="mandarin" id="MM"></p>
+<button class="btn" onclick="closeM()">Close &amp; Remove Card</button>
+</div></div>
+<footer><span>Harry Potter in Modern World</span> &nbsp;&bull;&nbsp; Table Topics ⚡</footer>
+<script>
+var QA=[
+  ["If Hogwarts allowed smartphones, what kind of magical TikTok trends or viral videos would the students create?","如果霍格沃茨允许使用智能手机，学生们会创造出什么神奇的TikTok趋势或热门视频？"],
+  ["Instead of taking the MRT or driving a normal car, you commute to work in a magically modified flying Ford Anglia. How do you avoid being spotted by Muggles?","你不坐地铁或开普通车，而是开着施了魔法的飞行福特汽车上下班。你如何避免被麻瓜发现？"],
+  ["You are a wizard working as a barista at Starbucks. What subtle magic do you use to deal with difficult customers?","你是一名在星巴克当咖啡师的巫师。你会用什么隐蔽的魔法来对付难缠的顾客？"],
+  ["Would you rather work a stable 9-to-5 job at Google or be an overworked field agent for the Ministry of Magic? Why?","你宁愿在谷歌拥有一份稳定的朝九晚五的工作，还是在魔法部做一名劳累的外勤特工？为什么？"],
+  ["If Quidditch was broadcast on modern TV alongside the Premier League, how would the commentators explain the rules to a Muggle audience?","如果魁地奇和英超联赛一起在现代电视上播出，解说员会如何向麻瓜观众解释规则？"],
+  ["Gringotts just launched a mobile banking app. What are three security features designed by the goblins that make it impossible to hack?","古灵阁刚刚推出了一款手机银行应用程序。妖精们设计了哪三个让黑客无法攻破的安全功能？"],
+  ["You need to send an urgent file to your boss, but the internet is down and you only have your pet owl. How do you explain this to your muggle colleagues?","你需要给老板发送一份紧急文件，但是网络瘫痪了，你只有你的宠物猫头鹰。你如何向你的麻瓜同事解释？"],
+  ["If the Sorting Hat was replaced by an AI algorithm, what kind of data (search history, Spotify playlists, etc.) would it use to sort you into your house?","如果分院帽被人工智能算法取代，它会根据什么数据（搜索记录、Spotify歌单等）来把你分到你的学院？"],
+  ["Diagon Alley is now on Amazon Prime. What is the first magical item you would order with same-day delivery?","对角巷现在加入了亚马逊Prime。你会订购的第一件可以当日送达的魔法物品是什么？"],
+  ["If Google Maps had a 'Marauder's Map' mode that showed the exact location of everyone in your city, how would you use it, and would it be ethical?","如果谷歌地图有一个“活点地图”模式，可以显示你所在城市每个人的确切位置，你会如何使用它，这合乎道德吗？"],
+  ["Rita Skeeter has a verified account on Twitter (X). What kind of modern celebrity gossip or clickbait articles would she write?","丽塔·斯基特在X（推特）上有一个认证账号。她会写什么样的现代名人八卦或标题党文章？"],
+  ["Muggles invent a VR headset that perfectly simulates magic. How do real wizards react to this new muggle technology?","麻瓜发明了一种能完美模拟魔法的VR头显。真正的巫师会对这种麻瓜新技术作何反应？"],
+  ["You sync your wand with your smart home system. What happens when your wand accidentally casts a spell while you are sleeping?","你把魔杖和智能家居系统同步了。如果你的魔杖在你睡觉时不小心施放了咒语，会发生什么？"],
+  ["GrabFood now uses the Floo Network to deliver meals directly to fireplaces. What is the biggest disaster that could happen to your dinner order?","GrabFood现在使用飞路网将餐食直接送到壁炉里。你的晚餐订单可能会发生的最大灾难是什么？"],
+  ["Someone posts a viral video of a dragon in downtown Singapore. As a modern Obliviator, how do you convince the internet it was a deepfake?","有人发布了一段关于新加坡市中心出现龙的病毒视频。作为一名现代记忆注销员，你将如何说服网民这是一个AI深度伪造视频？"]
+];
+var AC=null;
+function showModal(i,el){AC=el;document.getElementById('MQ').textContent=QA[i][0];document.getElementById('MM').textContent=QA[i][1];document.getElementById('OV').className='overlay show';}
+function closeM(){document.getElementById('OV').className='overlay';if(AC){AC.remove();AC=null;}}
+document.getElementById('OV').addEventListener('click',function(e){if(e.target===this)closeM();});
+</script>
+</body></html>
